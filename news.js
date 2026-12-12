@@ -13,6 +13,9 @@
     .replace(/\b([a-z]{3,4}-\d+(?:\.\d+)?)\b/g,'<em>$1</em>');}
   function fig(src,alt){return '<figure class="fig photo newsfig"><img src="'+esc(src)+
     '" alt="'+esc(alt)+'" loading="lazy"></figure>';}
+  function vid(src,poster,alt){return '<figure class="fig photo newsfig"><video src="'+esc(src)+
+    '" poster="'+esc(poster||'')+'" autoplay muted loop playsinline preload="metadata"'+
+    ' aria-label="'+esc(alt)+'"></video></figure>';}
   var c=new Date(); c.setMonth(c.getMonth()-12);
   var CUT=c.toISOString().slice(0,10);
   fetch('news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(items){
@@ -29,7 +32,8 @@
       out+='<h3>'+ital(esc(it.title))+'</h3>';
       if(it.imageTop){ out+=fig(it.imageTop,it.altTop); }
       out+='<p>'+ital(esc(it.body))+'</p>';
-      if(it.image){ out+=fig(it.image,it.alt); }
+      if(it.video){ out+=vid(it.video,it.poster,it.alt); }
+      else if(it.image){ out+=fig(it.image,it.alt); }
       if(it.link){ out+='<p><a href="'+esc(it.link)+'">'+esc(it.linkText||'Read more')+'</a></p>'; }
       out+='</article>';
     });
