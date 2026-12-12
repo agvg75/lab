@@ -16,7 +16,7 @@
   var c=new Date(); c.setMonth(c.getMonth()-12);
   var CUT=c.toISOString().slice(0,10);
   fetch('news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(items){
-    items.sort(function(a,b){return a.date<b.date?1:-1;});
+    items.sort(function(a,b){return a.date===b.date?0:(a.date<b.date?1:-1);});
     items=items.filter(function(it){
       return MODE==='archive' ? it.date<CUT : it.date>=CUT;
     });
