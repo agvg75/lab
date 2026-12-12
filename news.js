@@ -11,6 +11,8 @@
   function ital(s){return s
     .replace(/\b(Caenorhabditis elegans|C\. elegans)\b/g,'<em>$1</em>')
     .replace(/\b([a-z]{3,4}-\d+(?:\.\d+)?)\b/g,'<em>$1</em>');}
+  function fig(src,alt){return '<figure class="fig photo newsfig"><img src="'+esc(src)+
+    '" alt="'+esc(alt)+'" loading="lazy"></figure>';}
   var c=new Date(); c.setMonth(c.getMonth()-12);
   var CUT=c.toISOString().slice(0,10);
   fetch('news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(items){
@@ -24,9 +26,10 @@
       if(y!==year){ out+='<h2>'+esc(y)+'</h2>'; year=y; }
       out+='<article class="newsitem">';
       out+='<p class="meta"><span class="newstag">'+esc(it.tag)+'</span> '+nice(it.date)+'</p>';
-      out+='<h3>'+ital(esc(it.title))+'</h3><p>'+ital(esc(it.body))+'</p>';
-      if(it.image){ out+='<figure class="fig photo newsfig"><img src="'+esc(it.image)+
-        '" alt="'+esc(it.alt)+'" loading="lazy"></figure>'; }
+      out+='<h3>'+ital(esc(it.title))+'</h3>';
+      if(it.imageTop){ out+=fig(it.imageTop,it.altTop); }
+      out+='<p>'+ital(esc(it.body))+'</p>';
+      if(it.image){ out+=fig(it.image,it.alt); }
       if(it.link){ out+='<p><a href="'+esc(it.link)+'">'+esc(it.linkText||'Read more')+'</a></p>'; }
       out+='</article>';
     });
